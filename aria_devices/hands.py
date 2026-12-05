@@ -4,7 +4,7 @@ Three backends behind one interface, in descending order of trustworthiness:
 
 ``aria``
     Aria Gen 2's on-device hand tracking stream (``handtracking``, 371-*). This
-    is the right answer whenever it exists — it is computed on the glasses from
+    is the right answer whenever it exists: it is computed on the glasses from
     the SLAM cameras, costs us nothing, and gives metric 3D joints.
 ``mediapipe``
     For webcam / MP4 input, where there is no Aria. MediaPipe 1.0 removed the

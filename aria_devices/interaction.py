@@ -1,9 +1,9 @@
 """Hand-device interaction: grab/open pose, and where the hand is on a device.
 
-Carried over from the Aria v1 study (``_Omni_Conect_Aria_Ver1-main``), which
+Carried over from the earlier Aria v1 study pipeline (not included here), which
 used a ``relative_position`` on each device box to pick out which region of a
 screen the hand was over, and a hand-pose enum to gate it. Only GRAB and OPEN
-are kept here — the v1 MID state is dropped.
+are kept here: the v1 MID state is dropped.
 
 Aria and MediaPipe number their 21 landmarks differently, so every function
 takes the landmark source and looks the indices up rather than assuming.
@@ -61,7 +61,7 @@ class HandInteraction:
     device_label: str | None = None
     # Index into the detections list this was matched against. track_id is None
     # whenever tracking is off, so it cannot be used to identify which box was
-    # matched — comparing None to None matches every device.
+    # matched: comparing None to None matches every device.
     device_index: int | None = None
     # Position within the device box, both in [0, 1]; None when not on a device.
     relative_xy: tuple[float, float] | None = None
@@ -139,7 +139,7 @@ def classify_pose(
 
 
 def fingertip_centroid(hand: HandSample) -> tuple[float, float] | None:
-    """Centre of the fingertips — the natural "where is this hand pointing"."""
+    """Centre of the fingertips: the natural "where is this hand pointing"."""
     pts = hand.landmarks_px
     if pts is None or len(pts) < 21:
         if hand.bbox_xyxy:  # fall back to the box centre
@@ -178,7 +178,7 @@ def screen_rect(
     """Trim a detection box down to the device's screen rectangle.
 
     The detector boxes the whole physical object. A cursor has to land in
-    *screen* coordinates, and for an open laptop the two are very different —
+    *screen* coordinates, and for an open laptop the two are very different:
     the box includes the keyboard base, so an untrimmed mapping puts the cursor
     about a third of the way down from where the hand really is.
     """
@@ -284,7 +284,7 @@ class InteractionTracker:
     re-deriving that from a 30 Hz stream of booleans.
 
     Keyed by ``(hand_side, device_label)`` rather than track id, because the
-    study has exactly one of each device class — so the class label *is* the
+    study has exactly one of each device class, so the class label *is* the
     routing key for which physical device gets the cursor. If a second device
     of the same class ever appears, switch this to the track id.
     """
@@ -308,7 +308,7 @@ class InteractionTracker:
 
         Gated with hysteresis rather than on the instantaneous gaze flag. Eyes
         saccade constantly, and during a reach the gaze very often flicks to the
-        moving hand — so a strict test would drop the interaction in the middle
+        moving hand: so a strict test would drop the interaction in the middle
         of the gesture it is meant to capture. Once a device has been looked at
         it stays attended for ``gaze_grace_ms`` after gaze leaves.
         """

@@ -105,7 +105,7 @@ class TestWorldFixedDoesNotEatStaticDevices:
     """Regression: a stationary desk device was being deleted as a distractor."""
 
     def test_suppression_is_off_by_default(self):
-        """The study is static devices on a desk — the opposite of a wall TV."""
+        """The study is static devices on a desk: the opposite of a wall TV."""
         assert PipelineConfig().disambiguation.suppress_world_fixed is False
 
     def test_tracker_still_flags_a_motionless_box(self):

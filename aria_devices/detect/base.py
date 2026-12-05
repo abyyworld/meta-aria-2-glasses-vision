@@ -32,7 +32,7 @@ class Detection:
     notes: list[str] = field(default_factory=list)
 
     #: True when this box was carried over from an earlier frame rather than
-    #: seen in this one — see track.DevicePersistence. Consumers that must not
+    #: seen in this one: see track.DevicePersistence. Consumers that must not
     #: act on remembered geometry can filter on it.
     persisted: bool = False
 

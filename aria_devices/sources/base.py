@@ -1,8 +1,8 @@
 """FrameSource ABC.
 
 A source's job is to hand the rest of the pipeline uniform ``Frame`` objects:
-upright, rectified, RGB, scaled. Everything Aria-specific — fisheye warping,
-the 90-degree rotation, gaze, on-device hand tracking — is resolved here so no
+upright, rectified, RGB, scaled. Everything Aria-specific (fisheye warping,
+the 90-degree rotation, gaze, on-device hand tracking) is resolved here so no
 downstream module needs to know whether the pixels came from glasses, a VRS
 file, or a webcam.
 """

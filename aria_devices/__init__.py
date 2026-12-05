@@ -1,4 +1,4 @@
-"""aria_devices — laptop / tablet / phone / hand detection for Project Aria Gen 2."""
+"""aria_devices: laptop / tablet / phone / hand detection for Project Aria Gen 2."""
 
 from __future__ import annotations
 

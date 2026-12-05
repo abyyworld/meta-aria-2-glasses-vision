@@ -1,7 +1,7 @@
 """Hand-on-device events: the signal the interaction system consumes.
 
 Covers screen-rect trimming, approach distance, and enter/move/leave
-transitions. Synthetic boxes only — no weights, no hardware.
+transitions. Synthetic boxes only: no weights, no hardware.
 """
 
 from __future__ import annotations

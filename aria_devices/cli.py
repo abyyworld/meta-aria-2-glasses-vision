@@ -379,7 +379,7 @@ def _run_images(cfg: PipelineConfig, args: argparse.Namespace, out_dir: Path) ->
 def _run_selftest(args: argparse.Namespace) -> int:
     """Drive the interaction pipeline with a scripted hand path.
 
-    No camera, no glasses, no model weights — a fake detector supplies one
+    No camera, no glasses, no model weights: a fake detector supplies one
     device box and the hand is walked from far away, onto the screen, and off
     again. Enough to prove your receiver parses the wire format and sees the
     full approach/enter/move/leave lifecycle.
@@ -430,7 +430,7 @@ def _run_selftest(args: argparse.Namespace) -> int:
             print("  sent:", event.to_record()["state"], event.to_record().get("x"))
         time.sleep(0.15)
     pipeline.close()
-    print(f"done — {emitter.sent} datagram(s) sent")
+    print(f"done: {emitter.sent} datagram(s) sent")
     return 0
 
 

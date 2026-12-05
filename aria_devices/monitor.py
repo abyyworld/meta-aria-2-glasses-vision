@@ -325,7 +325,7 @@ class LiveMonitor:
 
 def run_monitor(
     monitor,
-    window: str = "Aria Gen 2 — what the glasses see",
+    window: str = "Aria Gen 2: what the glasses see",
     width: int = 1600,
     height: int = 900,
     display: bool = True,

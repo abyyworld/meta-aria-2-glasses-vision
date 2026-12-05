@@ -25,7 +25,7 @@ class GazeProjector:
 
     The transform chain is CPF (Central Pupil Frame, where gaze is expressed)
     -> Device -> Camera -> pixels. ``camera_calib`` must be the calibration of
-    the image you are projecting into — i.e. the *rectified, rotated* linear
+    the image you are projecting into: i.e. the *rectified, rotated* linear
     calib, not the raw fisheye one. Getting that wrong puts the cursor in
     plausible-looking but consistently wrong places.
     """
@@ -56,7 +56,7 @@ class GazeProjector:
         """Project one EyeGaze record into pixels.
 
         Returns a GazeSample whose ``point_px`` is None when the ray leaves the
-        image, which is common — the wearer looks well outside the RGB camera's
+        image, which is common: the wearer looks well outside the RGB camera's
         rectified FOV all the time.
         """
         yaw = float(getattr(eye_gaze, "yaw", 0.0))
@@ -141,7 +141,7 @@ class GazeAttributor:
     """Decides which detection the wearer is looking at, and for how long.
 
     A gaze point inside a box wins outright. Otherwise the nearest box within
-    ``hit_radius_px`` wins — eye tracking has real angular error, and demanding
+    ``hit_radius_px`` wins: eye tracking has real angular error, and demanding
     a strict containment hit throws away most of the signal on small targets
     like a phone.
     """

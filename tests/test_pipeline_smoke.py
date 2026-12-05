@@ -1,6 +1,6 @@
 """End-to-end smoke tests.
 
-These assert the pipeline *runs* and emits well-formed output — never that it
+These assert the pipeline *runs* and emits well-formed output: never that it
 detects anything. Detection quality on synthetic rectangles is meaningless, and
 a test that asserted it would be a test that fails for the wrong reasons.
 """

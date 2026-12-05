@@ -25,8 +25,8 @@ none ever has been.**
 The study ended up using a different path for its sessions: the glasses' own
 hand pose, with each device located once by touching it in 3D and then measured
 geometrically. That choice was made on measured grounds. Stock YOLO, across
-nine model and resolution combinations, never once detected the phone, and COCO
-has no tablet class. Geometry that recognises nothing cannot fail to recognise,
+nine model and resolution combinations, never once detected the phone (those
+runs are not committed here), and COCO has no tablet class. Geometry that recognises nothing cannot fail to recognise,
 which is the right tradeoff for a session with a participant sitting there and
 the wrong one for a perception model. This repository keeps the camera path and
 asks how far open-vocabulary detection plus physical priors can take it.
@@ -556,3 +556,9 @@ tests/
 The UDP forwarding pattern and `Device.relative_position` of the earlier Aria v1
 pipeline are the direct ancestors of `emit.py` and `interaction.py`. That code is
 not included here.
+
+---
+
+## License
+
+MIT, see [LICENSE](LICENSE).

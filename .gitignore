@@ -2,13 +2,13 @@
 .venv/
 venv/
 
-# Model weights — downloaded on first use, too large to version
+# Model weights: downloaded on first use, too large to version
 *.pt
 *.task
 weights/
 
 # Outputs: annotated frames, dashboards and JSONL from real sessions.
-# These contain imagery of the wearer's room, hands and screens — never commit.
+# These contain imagery of the wearer's room, hands and screens: never commit.
 out/
 *.vrs
 
@@ -17,7 +17,7 @@ assets/synthetic.mp4
 assets/test_frame.png
 assets/real_*
 
-# The Aria v1 study, kept locally as reference; it has its own repository.
+# Local reference copy of the earlier Aria v1 pipeline; not part of this repository.
 _Omni_Conect_Aria_Ver1-main/
 
 # Python

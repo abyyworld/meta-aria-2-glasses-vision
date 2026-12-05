@@ -252,7 +252,7 @@ class TestSizeVeto:
 
     Regression suite for a real failure: an iPad photographed at an angle
     foreshortened to aspect 1.08, landed inside the laptop shape band, made the
-    orientation prior abstain, and was called a laptop at 0.61 — even though it
+    orientation prior abstain, and was called a laptop at 0.61: even though it
     measured 22 cm, which no laptop can be.
     """
 

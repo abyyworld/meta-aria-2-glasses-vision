@@ -1,4 +1,4 @@
-"""Realtime camera app — the hands-on test harness.
+"""Realtime camera app: the hands-on test harness.
 
 The point of this module is responsiveness. A naive loop that captures, detects
 and draws in sequence runs the whole preview at detector speed, which on CPU is

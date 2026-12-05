@@ -43,7 +43,7 @@ class Frame:
     """One processed frame handed to the detector.
 
     ``rgb`` is always uint8 HxWx3 in RGB order and already rectified, rotated
-    upright and scaled — sources are responsible for that so the detector never
+    upright and scaled: sources are responsible for that so the detector never
     has to care where the pixels came from.
     """
 

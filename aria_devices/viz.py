@@ -93,7 +93,7 @@ def _draw_detection(canvas: np.ndarray, det: Detection, cfg: VizConfig) -> None:
     cv2.rectangle(canvas, (x1, y1), (x2, y2), color, thickness)
 
     # The screen rectangle is where a cursor can land, and for a laptop it is
-    # nowhere near the full box — worth seeing rather than inferring.
+    # nowhere near the full box: worth seeing rather than inferring.
     if armed and cfg.draw_screen_rect:
         profile = DEFAULT_DEVICE_PROFILES.get(det.label)
         if profile is not None:
@@ -189,7 +189,7 @@ def _draw_hand_on_device(
     relative_xy: tuple[float, float],
     color: tuple[int, int, int],
 ) -> None:
-    """Crosshair marking where on a device the hand is — the v1 behaviour."""
+    """Crosshair marking where on a device the hand is: the v1 behaviour."""
     x1, y1, x2, y2 = (int(round(v)) for v in box)
     rx, ry = relative_xy
     col = int(x1 + rx * (x2 - x1))

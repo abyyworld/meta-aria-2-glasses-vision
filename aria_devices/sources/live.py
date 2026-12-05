@@ -8,7 +8,7 @@ one might assume from older examples, in ways that matter:
 * There is no handler hanging off the device. Streaming is a *push* model: you
   run a local HTTP server (``aria.stream_receiver.StreamReceiver``) and the
   glasses post data to it. Callbacks are registered on the receiver.
-* The RGB callback takes ``(image_data, image_record)`` — two arguments, not
+* The RGB callback takes ``(image_data, image_record)``: two arguments, not
   three.
 * The stock streaming profile is ``profile9``.
 
@@ -40,11 +40,11 @@ log = logging.getLogger(__name__)
 
 #: Streaming profiles reported by a Gen 2 device (see `aria-devices profiles`):
 #:
-#:   mp_streaming_demo     machine-perception demo — the ML streams this
+#:   mp_streaming_demo     machine-perception demo: the ML streams this
 #:                         package lives on (hand pose, eye gaze, VIO)
 #:   profile9              general purpose streaming
 #:   low_latency_streaming "thermally-stable A/V streaming at low batching
-#:                         periods" — the one to reach for when the glasses
+#:                         periods": the one to reach for when the glasses
 #:                         start throttling
 #:
 #: Default is the machine-perception profile: hand tracking and gaze are not
@@ -54,7 +54,7 @@ DEFAULT_PORT = 6768
 
 #: Skin temperature above which Gen 2 starts mitigating. Past this the device
 #: quietly drops frame rate and image quality, and will eventually refuse to
-#: stream at all with "Cannot record due to thermal throttling" — which reads
+#: stream at all with "Cannot record due to thermal throttling": which reads
 #: like a bug in your code but is not.
 THERMAL_WARN_CELSIUS = 40.0
 
@@ -87,13 +87,13 @@ def preflight_streaming_certs(cert_dir: Path = STREAMING_CERT_DIR) -> str:
     """Fail early, and in Python, if the streaming certificates are unusable.
 
     Without this the SDK throws from C++ and the whole interpreter dies with
-    ``libc++abi: terminating due to uncaught exception`` — no traceback, no
+    ``libc++abi: terminating due to uncaught exception``: no traceback, no
     chance to catch it, and an error message that does not say what to do.
 
     Returns the installed cert name, which the caller must pin onto the
     streaming config. If it is left unset the *device* generates a brand new
     cert on every run and reinstalls it, overwriting these files while the
-    local server is already holding the old pair — which surfaces as
+    local server is already holding the old pair: which surfaces as
     "Cert does not match private key" or a half-emptied cert directory.
     """
     fix = (
@@ -399,7 +399,7 @@ class LiveFrameSource(FrameSource):
             log.warning("glasses are warm (skin %.1f C); throttling is close", temp)
         if charging and temp >= THERMAL_WARN_CELSIUS - 3:
             log.warning(
-                "charging while streaming adds heat — for a long session, charge to "
+                "charging while streaming adds heat: for a long session, charge to "
                 "full beforehand and let the battery run down during the recording"
             )
 
@@ -414,7 +414,7 @@ class LiveFrameSource(FrameSource):
         try:
             self._queue.put_nowait(item)
         except queue.Full:
-            # Drop the oldest — a late frame is worse than no frame here.
+            # Drop the oldest: a late frame is worse than no frame here.
             try:
                 self._queue.get_nowait()
                 self._queue.put_nowait(item)
@@ -458,7 +458,7 @@ class LiveFrameSource(FrameSource):
                 array, timestamp_ns = self._queue.get(timeout=0.5)
             except queue.Empty:
                 if time.time() > deadline:
-                    log.error("no frames received in %.0fs — is the device streaming?", self.timeout_s)
+                    log.error("no frames received in %.0fs: is the device streaming?", self.timeout_s)
                     return
                 continue
             deadline = time.time() + self.timeout_s

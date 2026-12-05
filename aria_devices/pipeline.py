@@ -1,6 +1,6 @@
 """The pipeline: frame in, labelled tracked detections out.
 
-Deliberately source-agnostic — it takes ``Frame`` objects and does not care
+Deliberately source-agnostic: it takes ``Frame`` objects and does not care
 whether they came from a VRS file, the glasses, an MP4 or a webcam.
 """
 
@@ -131,7 +131,7 @@ class DevicePipeline:
 
         This is the integration point for embedding the detector in another
         system: push results onto a bus, a socket, a ROS topic, whatever. Hooks
-        run synchronously on the processing thread, so keep them cheap — a slow
+        run synchronously on the processing thread, so keep them cheap: a slow
         hook throttles the pipeline. Exceptions raised by a hook are logged and
         swallowed rather than killing the run.
         """
@@ -181,7 +181,7 @@ class DevicePipeline:
 
         hands = self._resolve_hands(frame, raw)
 
-        # Depth from hand scale — the only depth we have off-Aria, and enough
+        # Depth from hand scale: the only depth we have off-Aria, and enough
         # to separate a phone from a tablet when either is being held.
         depth_fn = None
         if self.hand_depth is not None:

@@ -1,7 +1,7 @@
 """Ultralytics YOLO-World / YOLOE open-vocabulary backend.
 
 This is the default. COCO has ``laptop`` and ``cell phone`` but no tablet class
-at all, so a closed-vocabulary model structurally cannot do this task — it will
+at all, so a closed-vocabulary model structurally cannot do this task: it will
 call every tablet a laptop or a TV. An open-vocabulary model is the only way to
 get a "tablet" hypothesis without training one.
 """
@@ -22,7 +22,7 @@ class YoloWorldDetector(Detector):
     """YOLO-World behind the common Detector interface.
 
     Text embeddings for the prompt set are computed once in ``set_classes`` at
-    construction, not per frame — doing it per frame costs more than the
+    construction, not per frame: doing it per frame costs more than the
     detection itself.
     """
 

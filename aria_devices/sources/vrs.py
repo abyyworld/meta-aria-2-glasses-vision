@@ -3,7 +3,7 @@
 Image handling order matters and getting it wrong quietly destroys detection
 quality:
 
-1. read the raw RGB frame — fisheye, and on Gen 2 far larger than any detector
+1. read the raw RGB frame: fisheye, and on Gen 2 far larger than any detector
    wants
 2. rectify fisheye -> pinhole against a linear destination calibration
 3. rotate 90 degrees clockwise, pixels *and* calibration together, because Aria
@@ -44,7 +44,7 @@ def build_rectify_maps(
 
     Destination pixels are unprojected through the (linear) destination model
     and reprojected through the source fisheye model. The destination
-    unprojection is done in numpy — it is just an inverse intrinsics matrix —
+    unprojection is done in numpy (it is just an inverse intrinsics matrix)
     but the fisheye projection has to go through the calibration object one
     point at a time, so at 704x704 this takes a few seconds. Hence the disk
     cache: the cost is paid once per (calibration, size) pair.
@@ -109,7 +109,7 @@ def rotate_image_cw90(image: np.ndarray) -> np.ndarray:
 
 #: How many clockwise quarter-turns each rotation mode is worth. Anticlockwise
 #: is expressed as three clockwise turns because projectaria_tools only ships a
-#: clockwise calibration rotation — applying it three times is the only way to
+#: clockwise calibration rotation: applying it three times is the only way to
 #: keep the calibration in step with an anticlockwise pixel rotation.
 _ROTATION_QUARTER_TURNS = {"none": 0, "cw90": 1, "ccw90": 3}
 

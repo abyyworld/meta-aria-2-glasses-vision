@@ -66,8 +66,8 @@ def orientation_prior_score(
 ) -> float:
     """Score a box's in-image orientation against the profile's expected one.
 
-    When the study fixes each device's orientation — phone laid horizontal,
-    tablet stood vertical — this becomes the strongest phone-vs-tablet signal
+    When the study fixes each device's orientation (phone laid horizontal,
+    tablet stood vertical), this becomes the strongest phone-vs-tablet signal
     available, because those two classes are otherwise nearly identical in both
     shape and text score.
 
@@ -100,7 +100,7 @@ def screen_on_score(
 
     Honest limits: this fails on a bright screen against a bright background
     (a window behind the desk), and it cannot tell a screen from a lamp. It is
-    weighted low for exactly that reason — it breaks ties, it does not decide.
+    weighted low for exactly that reason: it breaks ties, it does not decide.
     """
     if image_rgb is None:
         return 0.5
@@ -152,8 +152,8 @@ def shape_prior_score(aspect_portrait: float, profile: DeviceProfile, softness: 
     and floors at 0.
 
     This is deliberately a soft signal. Perspective foreshortening at oblique
-    viewing angles distorts aspect badly — a tablet tilted 60 degrees away reads
-    as a phone — so it must never be able to veto on its own.
+    viewing angles distorts aspect badly (a tablet tilted 60 degrees away reads
+    as a phone), so it must never be able to veto on its own.
     """
     if aspect_portrait <= 0.0:
         return 0.0
@@ -192,7 +192,7 @@ def size_veto(diag_cm: float, profile: DeviceProfile, margin_cm: float) -> bool:
 
     Distinct from ``size_prior_score`` on purpose. The prior is an opinion; this
     is a constraint. Once depth is measured, a 22 cm object simply cannot be a
-    laptop, and no amount of text confidence should be able to say otherwise —
+    laptop, and no amount of text confidence should be able to say otherwise,
     which is exactly the failure this exists to stop.
     """
     if diag_cm <= 0:
@@ -225,7 +225,7 @@ def size_prior_score(diag_cm: float, profile: DeviceProfile, softness_cm: float)
 def is_tablet_inside_laptop(tablet: Box, laptop: Box, cfg: DisambiguationConfig) -> bool:
     """True when a tablet box is really a laptop's screen half.
 
-    Fires on either high containment (the usual case — the screen box sits
+    Fires on either high containment (the usual case: the screen box sits
     wholly inside the laptop box) or high IoU (the model boxed only the screen
     and called the whole thing a tablet).
     """
@@ -240,7 +240,7 @@ def keyboard_within_lower(laptop: Box, keyboard: Box, min_overlap: float = 0.6) 
     Distinct from ``keyboard_is_below``, which handles a screen-only box with a
     separate keyboard beneath it. An *open* laptop is usually detected as a
     single box spanning lid and base, so its keyboard is contained rather than
-    adjacent — and the adjacency test rejects exactly that case.
+    adjacent, and the adjacency test rejects exactly that case.
     """
     l_x1, l_y1, l_x2, l_y2 = laptop
     k_x1, k_y1, k_x2, k_y2 = keyboard
@@ -293,7 +293,7 @@ def keyboard_is_below(screen: Box, keyboard: Box, cfg: DisambiguationConfig) -> 
 # World-fixed (monitor / TV) detection
 # --------------------------------------------------------------------------
 class WorldFixedTracker:
-    """Flags tracks that stay put in the world — i.e. monitors and TVs.
+    """Flags tracks that stay put in the world: i.e. monitors and TVs.
 
     Caveat, and it is a real one: under egocentric head motion a world-fixed
     monitor *does* move in the image, so image-space stillness alone is a weak
@@ -509,7 +509,7 @@ def score_detections(
             final[c] = s
 
         # Hard size veto: eliminate classes the measurement rules out, but
-        # only while at least one class survives — a wild depth estimate must
+        # only while at least one class survives: a wild depth estimate must
         # degrade to soft scoring, not delete the detection.
         allowed = list(CANONICAL_DEVICES)
         vetoed: list[str] = []
@@ -551,7 +551,7 @@ def score_detections(
 
         # Measure the laptop screen instead of assuming a lid angle. The
         # keyboard's top edge is the bottom of the screen, so this adapts to
-        # however far the lid happens to be open — the fixed 0.38 inset is only
+        # however far the lid happens to be open: the fixed 0.38 inset is only
         # correct near 105-115 degrees and drifts 5-10% of screen height either
         # side of that.
         if best == LAPTOP and keyboard_box is not None:
@@ -598,7 +598,7 @@ def score_detections(
     # --- 5. laptop beats tablet on nesting --------------------------------
     results = suppress_tablets_inside_laptops(results, cfg)
 
-    # Hands ride along untouched — they are not part of the device hypothesis
+    # Hands ride along untouched: they are not part of the device hypothesis
     # space and must not be suppressed by device rules.
     for h in hands:
         results.append(

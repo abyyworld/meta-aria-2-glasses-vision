@@ -2,7 +2,7 @@
 
 Deliberately *not* Ultralytics' ``model.track(persist=True)``. That call is
 bolted to the Ultralytics predictor, and the spec requires the detector backend
-to be a config choice — OWLv2 would get no tracking at all. So this is a
+to be a config choice: OWLv2 would get no tracking at all. So this is a
 self-contained implementation that takes plain ``Detection`` objects from any
 backend.
 
@@ -120,7 +120,7 @@ class DevicePersistence:
     at exactly the moment the interaction matters most.
 
     Re-emitted boxes are marked ``persisted=True`` and their score decays, so a
-    consumer can always tell a remembered box from a freshly seen one — nothing
+    consumer can always tell a remembered box from a freshly seen one: nothing
     is silently invented.
     """
 

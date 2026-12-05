@@ -22,7 +22,7 @@ log = logging.getLogger(__name__)
 #: Rough horizontal FOV of a typical laptop/webcam, used to guess a focal
 #: length when we have no calibration. A Mac built-in camera is around 54-60
 #: degrees. This is a guess and the size prior it feeds is correspondingly
-#: approximate — see README.
+#: approximate: see README.
 DEFAULT_WEBCAM_HFOV_DEG = 58.0
 
 

@@ -100,7 +100,7 @@ class DeviceProfile:
     ``orientation`` is the expected in-image orientation: "landscape",
     "portrait", or "any". Shape and size priors overlap badly between phone and
     tablet, but if the study fixes each device's orientation then orientation
-    becomes the cleanest separator available — see ``w_orient``.
+    becomes the cleanest separator available: see ``w_orient``.
     """
 
     name: str
@@ -237,7 +237,7 @@ class DisambiguationConfig:
     size_prior_softness_cm: float = 3.0
 
     # Hard size veto. When we have a real depth measurement, a diagonal far
-    # outside a class's band is not weak evidence — it is a physical
+    # outside a class's band is not weak evidence: it is a physical
     # impossibility, and letting a confident text score override it is wrong.
     # A 22 cm object is not a laptop no matter what the detector calls it.
     # The margin absorbs depth error; the veto never fires when it would
@@ -298,7 +298,7 @@ class HandConfig:
     # [1.0, 1.0 + openness_span].
     #
     # openness_span was calibrated against a real open hand reaching over a
-    # laptop at an oblique angle, which measured a reach of 1.55 — far short of
+    # laptop at an oblique angle, which measured a reach of 1.55: far short of
     # the ~2.2 a fully splayed hand gives when it faces the camera square on.
     # Foreshortening is the norm in egocentric video, not the exception, so the
     # span is set for that case. Widen it if you see open hands read as grabs.
@@ -390,7 +390,7 @@ class PipelineConfig:
 
     # Gaze gating: a device only reacts to hands while the wearer is looking at
     # it. This is what stops a hand crossing over the laptop on its way to the
-    # tablet from firing events on the laptop — with three devices 20 cm apart,
+    # tablet from firing events on the laptop: with three devices 20 cm apart,
     # that crossing happens on almost every reach.
     require_gaze: bool = True
     # Grace period after gaze leaves. Eyes saccade constantly and during a reach
@@ -488,8 +488,7 @@ def resolve_device(requested: str = "auto") -> str:
     """Resolve "auto" to the best available torch device.
 
     Apple silicon gets "mps", which is a real speedup over cpu for these models
-    and is the relevant fast path on this machine — the spec only mentioned
-    CUDA.
+    and is the fast path on a Mac.
     """
     if requested != "auto":
         return requested

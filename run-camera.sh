@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Live camera preview — the quickest way to see the detector working.
+# Live camera preview: the quickest way to see the detector working.
 #
 # Run this from Terminal.app (not from an editor), the first time at least:
 # macOS will prompt for camera access, and the prompt is attached to whichever

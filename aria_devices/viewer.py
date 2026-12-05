@@ -1,7 +1,7 @@
 """A dashboard of everything the Aria Gen 2 glasses are sensing, in one window.
 
 Gen 2 is not one camera. It is an RGB camera, four SLAM cameras, two eye
-tracking cameras, on-device gaze and hand tracking, VIO and IMU — and when
+tracking cameras, on-device gaze and hand tracking, VIO and IMU. When
 something looks wrong in the detector, the usual cause is upstream of the
 detector. Seeing every stream side by side, with its actual rate, is how you
 tell "the model is confused" from "the SLAM feed is dropping frames".
@@ -62,8 +62,8 @@ class AriaSnapshot:
 class RateMeter:
     """Rolling frequency of a stream, in Hz.
 
-    Each sensor runs at its own rate — RGB around 30 Hz, IMU up to 1 kHz, VIO
-    high-frequency far above that — so a single global FPS number tells you
+    Each sensor runs at its own rate (RGB around 30 Hz, IMU up to 1 kHz, VIO
+    high-frequency far above that), so a single global FPS number tells you
     nothing about which stream stalled.
     """
 
@@ -143,7 +143,7 @@ def render_dashboard(
 
     Layout is a big main view on the left, a grid of sensor thumbnails on the
     right, and a stats strip along the bottom. Panels that have never produced
-    data are still drawn, greyed out — a missing stream is information, and
+    data are still drawn, greyed out: a missing stream is information, and
     silently omitting it would hide exactly the failure you are looking for.
     """
     width = max(640, int(width))

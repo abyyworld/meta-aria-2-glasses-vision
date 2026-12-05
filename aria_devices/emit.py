@@ -1,7 +1,7 @@
 """Integration outputs: push results to another process or machine.
 
 The Aria v1 study already forwarded frames over UDP to a downstream consumer,
-so this keeps that shape but sends the structured result instead of pixels —
+so this keeps that shape but sends the structured result instead of pixels:
 one JSON datagram per frame, which is far smaller and directly usable.
 
 Three sinks, all optional and all fire-and-forget:
@@ -85,7 +85,7 @@ class EventEmitter:
     This is the integration surface for the interaction system: a device does
     not need bounding boxes or scores, it needs "a hand entered my screen at
     (0.42, 0.66) and it is grabbing". Sending only transitions keeps the wire
-    quiet — nothing is sent at all while the hands are away from every device.
+    quiet: nothing is sent at all while the hands are away from every device.
 
     Payload per datagram::
 
@@ -117,7 +117,7 @@ class EventEmitter:
 
 
 def listen(port: int = 8900, host: str = "0.0.0.0", pretty: bool = True) -> None:
-    """Print datagrams as they arrive — a stand-in for your receiver.
+    """Print datagrams as they arrive: a stand-in for your receiver.
 
     Lets you confirm the wire format and that events are actually reaching the
     other side, before wiring anything into the real system.
@@ -126,7 +126,7 @@ def listen(port: int = 8900, host: str = "0.0.0.0", pretty: bool = True) -> None
     sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
     sock.bind((host, port))
     # Unbuffered: this is meant to be watched live or piped into a file.
-    print(f"listening on {host}:{port} — Ctrl+C to stop", flush=True)
+    print(f"listening on {host}:{port}: Ctrl+C to stop", flush=True)
     try:
         while True:
             data, _addr = sock.recvfrom(65535)
