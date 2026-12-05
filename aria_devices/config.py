@@ -340,11 +340,6 @@ class RectifyConfig:
     size: tuple[int, int] = (704, 704)  # (width, height) of the rectified image
     focal: float = 350.0
 
-    # Aria RGB arrives rotated. "ccw90" is what the live Gen 2 stream actually
-    # needs for an upright view — verified against the glasses, and contrary to
-    # the clockwise rotation the original brief specified. This is not cosmetic:
-    # every geometric prior downstream (especially the landscape-vs-portrait
-    # orientation prior) reads a sideways image as the wrong device.
     # One of: "ccw90" | "cw90" | "none".
     # Aria RGB arrives UPRIGHT on this live Gen 2 stream, so no rotation.
     #

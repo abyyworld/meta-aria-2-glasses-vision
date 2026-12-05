@@ -2,7 +2,7 @@
 # Launcher that needs no venv activation and works from any directory.
 #
 #   ./aria-devices view --live
-#   ~/Desktop/"visualisation model for my omni connect study"/aria-devices camera
+#   /path/to/meta-aria-2-glasses-vision/aria-devices camera
 #
 # Everything after the script name is passed straight through to the CLI.
 set -euo pipefail

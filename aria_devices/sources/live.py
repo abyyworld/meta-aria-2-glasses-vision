@@ -1,7 +1,7 @@
 """Live streaming from paired Aria Gen 2 glasses.
 
-Verified against projectaria-client-sdk 2.4.0. The real API differs from the
-shape sketched in the brief, in ways that matter:
+Verified against projectaria-client-sdk 2.4.0. The real API differs from what
+one might assume from older examples, in ways that matter:
 
 * ``DeviceClientConfig`` has no ``device_serial``. The serial goes in a
   ``DeviceTarget`` passed to ``connect()``.
